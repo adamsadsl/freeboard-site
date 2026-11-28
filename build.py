@@ -5,6 +5,7 @@ NAME_ZH = "Freeboard"      # 中文頁面使用的 App 名稱
 NAME_EN = "Freeboard"      # 英文頁面使用的 App 名稱
 DEVELOPER = "CHANG CHING YI"
 ISSUES = "https://github.com/adamsadsl/freeboard-site/issues"
+MAIL = "support@cg-infortech.com"
 UPDATED = "2026-11-28"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
@@ -101,13 +102,13 @@ write("zh", "privacy", "隱私權政策", f'''
 <h2>7. 政策變更</h2>
 <p>政策有變動時，會更新本頁與上方日期。重大變更會在 App 更新說明中提及。</p>
 <h2>8. 聯絡</h2>
-<p>請至 <a href="{ISSUES}">GitHub Issues</a> 提出問題。請勿在公開的 Issue 中貼上個人或財務資料。</p>
+<p>請來信 <a href="mailto:{MAIL}">{MAIL}</a>，或至 <a href="{ISSUES}">GitHub Issues</a> 提出問題。請勿在公開的 Issue 中貼上個人或財務資料。</p>
 ''')
 
 write("zh", "support", "支援與常見問題", f'''
 <h1>支援與常見問題</h1>
 <h2>如何回報問題或提出建議</h2>
-<p>請到 <a href="{ISSUES}">GitHub Issues</a> 開一則新議題，並盡量附上：裝置型號、iOS／watchOS 版本、{Z} 版本、問題發生的步驟。Issue 是公開的，請不要貼上帳單內容、金額或其他個人資料，截圖請先遮蔽。</p>
+<p>請來信 <a href="mailto:{MAIL}">{MAIL}</a>，或到 <a href="{ISSUES}">GitHub Issues</a> 開一則新議題，並盡量附上：裝置型號、iOS／watchOS 版本、{Z} 版本、問題發生的步驟。Issue 是公開的，請不要貼上帳單內容、金額或其他個人資料，截圖請先遮蔽。</p>
 <h2>常見問題</h2>
 <h3>{Z} 會連到我的銀行嗎？</h3>
 <p>不會。所有資料由你手動輸入，只存在你的裝置上。</p>
@@ -140,7 +141,7 @@ write("zh", "terms", "使用條款", f'''
 <h2>6. 條款變更與準據法</h2>
 <p>條款可能更新，更新後繼續使用視為同意。本條款以中華民國（台灣）法律為準據法。</p>
 <h2>7. 聯絡</h2>
-<p><a href="{ISSUES}">GitHub Issues</a></p>
+<p><a href="mailto:{MAIL}">{MAIL}</a><br><a href="{ISSUES}">GitHub Issues</a></p>
 ''')
 
 # ---------- English ----------
@@ -190,13 +191,13 @@ write("en", "privacy", "Privacy Policy", f'''
 <h2>7. Changes</h2>
 <p>When this policy changes, this page and the date above are updated. Significant changes are noted in the App's release notes.</p>
 <h2>8. Contact</h2>
-<p>Please use <a href="{ISSUES}">GitHub Issues</a>. Do not post personal or financial information in public issues.</p>
+<p>Email <a href="mailto:{MAIL}">{MAIL}</a> or use <a href="{ISSUES}">GitHub Issues</a>. Do not post personal or financial information in public issues.</p>
 ''')
 
 write("en", "support", "Support and FAQ", f'''
 <h1>Support and FAQ</h1>
 <h2>Reporting a problem or suggestion</h2>
-<p>Open a new issue on <a href="{ISSUES}">GitHub Issues</a> and include your device model, iOS / watchOS version, {E} version and the steps that led to the problem. Issues are public: do not post bill details, amounts or other personal data, and redact screenshots.</p>
+<p>Email <a href="mailto:{MAIL}">{MAIL}</a> or open a new issue on <a href="{ISSUES}">GitHub Issues</a>, and include your device model, iOS / watchOS version, {E} version and the steps that led to the problem. Issues are public: do not post bill details, amounts or other personal data, and redact screenshots.</p>
 <h2>FAQ</h2>
 <h3>Does {E} connect to my bank?</h3>
 <p>No. You enter everything yourself and it stays on your device.</p>
@@ -229,5 +230,5 @@ write("en", "terms", "Terms of Use", f'''
 <h2>6. Changes and governing law</h2>
 <p>These terms may be updated; continued use means acceptance. They are governed by the laws of the Republic of China (Taiwan).</p>
 <h2>7. Contact</h2>
-<p><a href="{ISSUES}">GitHub Issues</a></p>
+<p><a href="mailto:{MAIL}">{MAIL}</a><br><a href="{ISSUES}">GitHub Issues</a></p>
 ''')
