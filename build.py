@@ -5,7 +5,7 @@ NAME_ZH = "Freeboard"      # 中文頁面使用的 App 名稱
 NAME_EN = "Freeboard"      # 英文頁面使用的 App 名稱
 DEVELOPER = "CHANG CHING YI"
 ISSUES = "https://github.com/adamsadsl/freeboard-site/issues"
-UPDATED = "2026-11-27"
+UPDATED = "2026-11-28"
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 def page(lang, slug, title, body):
@@ -67,7 +67,7 @@ write("zh", "index", "帳單提醒與月底水位", f'''
 <div class="card"><h3>本月帳單清單</h3><p>列出本月該繳的帳單，繳完就勾掉。</p></div>
 <div class="card"><h3>月底水位</h3><p>收入扣掉未繳帳單，顯示月底前還能花多少。</p></div>
 <div class="card"><h3>多裝置</h3><p>iPhone、iPad、Apple Watch 與小工具，隨時看水位。</p></div>
-<div class="card"><h3>資料留在你的裝置</h3><p>不連銀行、不需註冊、沒有伺服器，也沒有分析工具。</p></div>
+<div class="card"><h3>資料留在你的裝置</h3><p>不連銀行、不需註冊、沒有開發者伺服器，帳單資料不會上傳。</p></div>
 </div>
 <h2>畫面</h2>
 <div class="shots"><div class="shot">截圖即將放上</div><div class="shot">截圖即將放上</div><div class="shot">截圖即將放上</div></div>
@@ -86,13 +86,14 @@ write("zh", "privacy", "隱私權政策", f'''
 <li>不連接銀行或任何金融帳戶</li>
 <li>不需要註冊或登入</li>
 <li>沒有開發者端伺服器</li>
-<li>目前版本不含任何分析、追蹤或當機回報 SDK</li>
-<li>不出售、不分享你的資料</li>
+<li>不含開發者自有的分析或當機回報工具</li>
+<li>不將你的資料用於跨 App 或跨網站追蹤，不讀取廣告識別碼（IDFA），因此不會跳出 Apple 的追蹤授權詢問</li>
+<li>不出售、不分享你的帳單資料</li>
 </ul>
 <h2>3. 廣告</h2>
-<p>目前版本不含廣告。未來版本預計加入廣告，並提供一次性付費去除廣告的選項。若加入廣告，將於該版本上架前更新本政策，說明使用的廣告服務、可能經由廣告服務處理的資料類型、以及你可以如何選擇（例如 Apple 的追蹤授權提示或相關同意機制）。在政策更新前，本 App 不含廣告。</p>
+<p>本 App 會顯示 Google 提供的非個人化廣告（Google Mobile Ads SDK，不依個人興趣投放）。為提供廣告，Google SDK 可能收集並處理部分裝置與使用資料，例如裝置資訊、IP 位址與廣告互動紀錄，用於控制廣告顯示頻率、防範詐欺與濫用，以及廣告成效統計。這些資料由 Google 依其隱私權政策處理，詳見 <a href="https://policies.google.com/privacy">Google 隱私權政策</a>。本 App 不將這些資料用於跨 App 追蹤，也不會顯示追蹤詢問。你可以購買「移除廣告」以停止顯示廣告（見下節）。你在本 App 輸入的帳單資料不會提供給 Google。</p>
 <h2>4. 付費項目</h2>
-<p>若提供應用程式內購買，交易由 Apple 處理。開發者不會取得你的付款資訊。</p>
+<p>本 App 提供一次性應用程式內購買「移除廣告」。交易由 Apple 處理，開發者與本 App 不會取得你的付款資訊。</p>
 <h2>5. 資料保存與刪除</h2>
 <p>資料存放於你的裝置。刪除本 App 會一併移除其儲存的資料。開發者無法代為存取或復原這些資料，請依需要自行備份裝置。</p>
 <h2>6. 兒童</h2>
@@ -117,7 +118,7 @@ write("zh", "support", "支援與常見問題", f'''
 <h3>水位是怎麼算的？</h3>
 <p>以你設定的收入扣除本月尚未繳的帳單，得出月底前還能花多少。</p>
 <h3>會有廣告嗎？</h3>
-<p>目前沒有。日後若加入廣告，會提供一次性付費去除的選項，並先更新<a href="privacy.html">隱私權政策</a>。</p>
+<p>會。本 App 顯示 Google 的非個人化廣告，不做跨 App 追蹤，也不會跳出追蹤詢問。所有功能都能免費使用、不受限制；覺得廣告干擾時，可購買一次性的「移除廣告」，只移除廣告、不增減功能，購買由 Apple 處理。詳見<a href="privacy.html">隱私權政策</a>。</p>
 <h3>刪除 App 後資料還在嗎？</h3>
 <p>不在。資料隨 App 一併移除，且無法由開發者復原。</p>
 ''')
@@ -135,7 +136,7 @@ write("zh", "terms", "使用條款", f'''
 <h2>4. 現狀提供</h2>
 <p>本 App 依現狀提供，不保證完全無誤或不中斷。在法律允許的範圍內，開發者不對因使用本 App 所生之間接或衍生損害負責，例如遺漏繳款所生之滯納金。</p>
 <h2>5. 付費與廣告</h2>
-<p>若提供應用程式內購買或廣告，其條件與購買、退款依 Apple App Store 規定。</p>
+<p>本 App 顯示廣告，並提供一次性應用程式內購買「移除廣告」。購買與退款依 Apple App Store 規定。廣告資料處理方式見<a href="privacy.html">隱私權政策</a>。</p>
 <h2>6. 條款變更與準據法</h2>
 <p>條款可能更新，更新後繼續使用視為同意。本條款以中華民國（台灣）法律為準據法。</p>
 <h2>7. 聯絡</h2>
@@ -155,7 +156,7 @@ write("en", "index", "Bill reminders and your end-of-month balance", f'''
 <div class="card"><h3>This month's bills</h3><p>A simple list of what is due. Check them off as you pay.</p></div>
 <div class="card"><h3>Month-end water level</h3><p>Income minus unpaid bills, shown as what is left to spend.</p></div>
 <div class="card"><h3>Every device</h3><p>iPhone, iPad, Apple Watch and widgets.</p></div>
-<div class="card"><h3>Your data stays on your device</h3><p>No bank connection, no sign-up, no server, no analytics.</p></div>
+<div class="card"><h3>Your data stays on your device</h3><p>No bank connection, no sign-up, no developer server. Bill data is never uploaded.</p></div>
 </div>
 <h2>Screenshots</h2>
 <div class="shots"><div class="shot">Coming soon</div><div class="shot">Coming soon</div><div class="shot">Coming soon</div></div>
@@ -174,13 +175,14 @@ write("en", "privacy", "Privacy Policy", f'''
 <li>No connection to banks or financial accounts</li>
 <li>No registration or sign-in</li>
 <li>No developer-operated server</li>
-<li>The current version contains no analytics, tracking or crash-reporting SDK</li>
-<li>No selling or sharing of your data</li>
+<li>No developer-operated analytics or crash-reporting tools</li>
+<li>No cross-app or cross-site tracking and no access to the advertising identifier (IDFA), so no Apple tracking permission prompt is shown</li>
+<li>No selling or sharing of your bill data</li>
 </ul>
 <h2>3. Advertising</h2>
-<p>The current version contains no ads. Future versions are expected to include ads, with a one-time purchase to remove them. If ads are added, this policy will be updated before that version is released, describing the ad service used, the types of data it may process, and the choices available to you (for example Apple's tracking permission prompt or a consent mechanism). Until this policy is updated, the App contains no ads.</p>
+<p>The App shows non-personalized ads served by Google (Google Mobile Ads SDK; ads are not based on personal interests). To serve ads, the Google SDK may collect and process certain device and usage data, such as device information, IP address and ad interactions, for ad frequency capping, fraud and abuse prevention, and ad performance statistics. Google handles this data under its own privacy policy: see the <a href="https://policies.google.com/privacy">Google Privacy Policy</a>. The App does not use this data for cross-app tracking and does not show a tracking prompt. You can buy "Remove Ads" to stop ads (see the next section). The bill data you enter is never provided to Google.</p>
 <h2>4. Purchases</h2>
-<p>If in-app purchases are offered, transactions are handled by Apple. The developer does not receive your payment information.</p>
+<p>The App offers a one-time in-app purchase, "Remove Ads". Transactions are handled by Apple; the developer and the App do not receive your payment information.</p>
 <h2>5. Retention and deletion</h2>
 <p>Data lives on your device. Deleting the App removes the data it stored. The developer cannot access or recover it, so back up your device as needed.</p>
 <h2>6. Children</h2>
@@ -205,7 +207,7 @@ write("en", "support", "Support and FAQ", f'''
 <h3>How is the water level calculated?</h3>
 <p>Your income minus this month's unpaid bills, giving what you can still spend before month end.</p>
 <h3>Will there be ads?</h3>
-<p>Not currently. If ads are added later, a one-time purchase will remove them, and the <a href="privacy.html">Privacy Policy</a> will be updated first.</p>
+<p>Yes. The App shows non-personalized ads from Google, with no cross-app tracking and no tracking prompt. Every feature is free with no limits. If the ads bother you, a one-time "Remove Ads" purchase, handled by Apple, turns them off; it removes ads only and does not change any feature. See the <a href="privacy.html">Privacy Policy</a>.</p>
 <h3>Is my data kept after I delete the App?</h3>
 <p>No. It is removed with the App and cannot be recovered by the developer.</p>
 ''')
@@ -223,7 +225,7 @@ write("en", "terms", "Terms of Use", f'''
 <h2>4. As is</h2>
 <p>The App is provided "as is" without warranty of being error-free or uninterrupted. To the extent permitted by law, the developer is not liable for indirect or consequential damages, such as late fees from a missed payment.</p>
 <h2>5. Purchases and ads</h2>
-<p>If in-app purchases or ads are offered, purchases and refunds follow Apple App Store rules.</p>
+<p>The App shows ads and offers a one-time in-app purchase, "Remove Ads". Purchases and refunds follow Apple App Store rules. How ad data is handled is described in the <a href="privacy.html">Privacy Policy</a>.</p>
 <h2>6. Changes and governing law</h2>
 <p>These terms may be updated; continued use means acceptance. They are governed by the laws of the Republic of China (Taiwan).</p>
 <h2>7. Contact</h2>
